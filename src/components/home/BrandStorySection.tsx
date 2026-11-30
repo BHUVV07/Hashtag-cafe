@@ -30,7 +30,7 @@ const EXPERIENCES = [
     description:
       "Host team meetings, workshops, and private gatherings exclusively at our dedicated Conference & Meeting Hall in Tumakuru.",
     ctaLabel: "Enquire for booking",
-    href: "/conference",
+    href: "/#conference-space",
   },
 ];
 
@@ -61,7 +61,7 @@ export function BrandStorySection() {
           <div className="mx-auto max-w-3xl rounded-[5px] border border-[#b5aa92]/60 bg-[#fffaf1] px-6 py-8 sm:px-10">
             <small className="eyebrow text-[#8c805e]">Our Philosophy</small>
             <h3 className="font-editorial mt-2 text-2xl sm:text-3xl text-[#26382d]">
-              &ldquo;We don&rsquo;t make your food, we make your day.&rdquo;
+              &ldquo;We don&rsquo;t just make your food, we make your day.&rdquo;
             </h3>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#26382d]/85">
               One brand across two destinations — Tumakuru and Mysuru — brought

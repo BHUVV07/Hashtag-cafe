@@ -39,7 +39,7 @@ function SpaceCard({
       if (onSelectHallEnquiry) {
         onSelectHallEnquiry();
       } else {
-        router.push("/conference");
+        router.push("/conference#hall-enquiry");
       }
       return;
     }
@@ -214,7 +214,10 @@ function SpaceCard({
         {/* Golden CTA Button */}
         <div className="mt-6 pt-3 border-t border-[#b5aa92]/35">
           {space.ctaTarget === "reserve-hall" && !onSelectHallEnquiry ? (
-            <Link href="/conference" className="btn-gold w-full justify-center">
+            <Link
+              href="/conference#hall-enquiry"
+              className="btn-gold w-full justify-center"
+            >
               {space.ctaLabel}
             </Link>
           ) : space.ctaTarget === "reserve-table" && !onSelectTableBranch ? (

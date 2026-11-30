@@ -41,8 +41,8 @@ export function HeroSection() {
         <small className="hero-stagger eyebrow text-[#f5efe4]/95">
           Two cities · One feeling
         </small>
-        <h1 className="hero-stagger font-editorial my-5 text-[clamp(38px,6.8vw,84px)] leading-[1.05] text-white drop-shadow-sm">
-          We don&rsquo;t make your food,
+        <h1 className="hero-stagger font-editorial my-5 text-[clamp(34px,6.2vw,76px)] leading-[1.05] text-white drop-shadow-sm">
+          We don&rsquo;t just make your food,
           <br />
           we make your day.
         </h1>

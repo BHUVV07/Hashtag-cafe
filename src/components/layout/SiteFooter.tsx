@@ -12,7 +12,7 @@ export function SiteFooter() {
             <img
               src="/images/brand/footer-logo.png"
               alt="HAS#TAG CAFE"
-              className="h-auto w-[160px]"
+              className="h-auto w-[250px] sm:w-[330px] lg:w-[380px]"
             />
           </Link>
           <p className="mt-3 text-base text-[#f5efe4]/90">

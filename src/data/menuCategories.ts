@@ -227,7 +227,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "pasta",
     name: "Pasta",
-    image: "/images/menu/pasta.jpg",
+    image: "/images/menu/pasta.png",
     priceFrom: 209,
     priceTo: 249,
     featuredItems: [
@@ -238,7 +238,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "burgers",
     name: "Burgers",
-    image: "/images/menu/burgers.jpg",
+    image: "/images/menu/burgers.png",
     priceFrom: 159,
     priceTo: 189,
     featuredItems: [
@@ -249,7 +249,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "pizza",
     name: "Pizza",
-    image: "/images/menu/pizza.jpg",
+    image: "/images/menu/pizza.png",
     priceFrom: 179,
     priceTo: 229,
     note: '7" Pizza',

@@ -46,7 +46,7 @@ export function SiteHeader() {
           <img
             src="/images/brand/header-logo.png"
             alt="HAS#TAG CAFE"
-            className="h-auto w-[150px] sm:w-[180px]"
+            className="h-auto w-[210px] sm:w-[260px] md:w-[220px] lg:w-[340px] xl:w-[390px]"
           />
         </Link>
 

@@ -55,14 +55,14 @@ export function MenuCategoryShowcase() {
             </div>
             <div className="overflow-hidden rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23]">
               <img
-                src="/images/menu/pizza.jpg"
+                src="/images/menu/pizza.png"
                 alt="Handcrafted 7-inch pizza"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
             <div className="overflow-hidden rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23]">
               <img
-                src="/images/menu/pasta.jpg"
+                src="/images/menu/pasta.png"
                 alt="Creamy white sauce and red sauce pasta"
                 className="aspect-[4/3] w-full object-cover"
               />
