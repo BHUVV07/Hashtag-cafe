@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Next.js build outputs
+.next/
+out/
+
+# Local environment secrets (never commit)
+.env
+.env.local
+.env.*.local
+
+# OS & editor artifacts
+.DS_Store
+*.tsbuildinfo
