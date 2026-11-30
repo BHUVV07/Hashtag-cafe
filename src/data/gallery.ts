@@ -2,13 +2,15 @@ export type GalleryCategory =
   | "All"
   | "Food"
   | "Mysore Cafe"
-  | "Tumkur Cafe";
+  | "Tumkur Cafe"
+  | "Conference Hall";
 
 export const GALLERY_FILTERS: GalleryCategory[] = [
   "All",
   "Food",
   "Mysore Cafe",
   "Tumkur Cafe",
+  "Conference Hall",
 ];
 
 export interface GalleryImage {
@@ -52,13 +54,50 @@ const MYSORE_CAFE_FILENAMES = [
   "WhatsApp Image 2026-11-29 at 14.13.37.jpeg",
   "WhatsApp Image 2026-11-29 at 14.13.37 (1).jpeg",
   "WhatsApp Image 2026-11-29 at 14.13.37 (2).jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.28.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.28 (1).jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.29.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.29 (1).jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.31.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.31 (1).jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.32.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.32 (1).jpeg",
 ] as const;
 
-/**
- * Add Tumkur Cafe image filenames here once uploaded into public/images/tumkur-cafe/
- * Example: "tumkur-interior-1.jpeg"
- */
-const TUMKUR_CAFE_FILENAMES: string[] = [];
+const TUMKUR_CAFE_FILENAMES = [
+  "WhatsApp Image 2026-11-30 at 12.25.44 (1).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.46.jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47.jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (1).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (2).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (3).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (4).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (5).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (6).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (7).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (8).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (9).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (10).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (11).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (12).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (13).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (14).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (15).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (16).jpeg",
+  "WhatsApp Image 2026-11-30 at 14.02.47 (17).jpeg",
+] as const;
+
+const CONFERENCE_HALL_FILENAMES = [
+  "conference-hall.jpg",
+  "WhatsApp Image 2026-11-30 at 12.25.44.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.35.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.36.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.37.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.37 (1).jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.38.jpeg",
+  "WhatsApp Image 2026-11-30 at 12.50.39.jpeg",
+  "WhatsApp Image 2026-11-30 at 14.06.46.jpeg",
+] as const;
 
 export const FOOD_GALLERY_IMAGES: GalleryImage[] = FOOD_FILENAMES.map(
   (filename, index) => ({
@@ -88,24 +127,38 @@ export const TUMKUR_CAFE_GALLERY_IMAGES: GalleryImage[] =
     caption: "HAS#TAG CAFE · Tumakuru",
   }));
 
+export const CONFERENCE_HALL_GALLERY_IMAGES: GalleryImage[] =
+  CONFERENCE_HALL_FILENAMES.map((filename, index) => ({
+    id: `conference-hall-${index + 1}`,
+    src: `/images/conference/${encodeURIComponent(filename)}`,
+    category: "Conference Hall",
+    alt: `HAS#TAG Conference & Meeting Hall — space & event setup ${index + 1}`,
+    caption: "HAS#TAG Conference / Meeting Hall · Tumakuru",
+  }));
+
 /**
- * Unified gallery collection automatically combining Food, Mysore Cafe, and Tumkur Cafe.
+ * Unified gallery collection combining Mysore Cafe, Food, Tumkur Cafe, and Conference Hall.
  */
 export const GALLERY_IMAGES: GalleryImage[] = [
   ...MYSORE_CAFE_GALLERY_IMAGES,
   ...FOOD_GALLERY_IMAGES,
   ...TUMKUR_CAFE_GALLERY_IMAGES,
+  ...CONFERENCE_HALL_GALLERY_IMAGES,
 ];
 
 /**
- * Interleaves Mysore Cafe, Tumkur Cafe (when uploaded), and Food photographs
+ * Interleaves Mysore Cafe, Conference Hall, Tumkur Cafe (when uploaded), and Food photographs
  * into two balanced horizontal marquee tracks for the homepage gallery preview.
  */
 export function getHomepageMarqueeTracks(): {
   topTrack: GalleryImage[];
   bottomTrack: GalleryImage[];
 } {
-  const cafePool = [...MYSORE_CAFE_GALLERY_IMAGES, ...TUMKUR_CAFE_GALLERY_IMAGES];
+  const cafePool = [
+    ...MYSORE_CAFE_GALLERY_IMAGES,
+    ...CONFERENCE_HALL_GALLERY_IMAGES,
+    ...TUMKUR_CAFE_GALLERY_IMAGES,
+  ];
   const foodPool = [...FOOD_GALLERY_IMAGES];
 
   const mixed: GalleryImage[] = [];

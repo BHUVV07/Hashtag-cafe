@@ -37,14 +37,14 @@ export function HeroSection() {
         backgroundSize: "cover",
       }}
     >
-      <div ref={contentRef} className="mx-auto max-w-4xl">
+      <div ref={contentRef} className="mx-auto max-w-5xl">
         <small className="hero-stagger eyebrow text-[#f5efe4]/95">
           Two cities · One feeling
         </small>
-        <h1 className="hero-stagger font-editorial my-5 text-[clamp(44px,8vw,96px)] leading-[1.03] text-white drop-shadow-sm">
-          Come for the food.
+        <h1 className="hero-stagger font-editorial my-5 text-[clamp(38px,6.8vw,84px)] leading-[1.05] text-white drop-shadow-sm">
+          We don&rsquo;t make your food,
           <br />
-          Stay for the feeling.
+          we make your day.
         </h1>
         <p className="hero-stagger mx-auto my-5 max-w-[550px] text-base sm:text-lg leading-relaxed text-[#f5efe4]/95">
           Good food. Beautiful spaces. Unforgettable moments.

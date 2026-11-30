@@ -226,6 +226,7 @@ test("2. Rejects invalid fields (missing name, invalid mobile, invalid email, un
     [{ guests: -3 }, "guests"],
     [{ guests: 2.5 }, "guests"],
     [{ guests: true }, "guests"],
+    [{ date: "2026-11-29", time: "11:00 AM" }, "time"], // Today 15:30 IST -> 11:00 AM has already passed
   ];
 
   for (const [override, expectedField] of cases) {
@@ -472,4 +473,65 @@ test("8. Enforces RESERVATION_API_SECRET, rate limits, browser guard, and zero P
     console.info = origInfo;
     console.error = origError;
   }
+});
+
+test("9. Rejects spoofed origin/host headers against configured production URL & handles concurrent duplicates", async () => {
+  const { client, rows } = createFakeSupabaseClient();
+  process.env.RESERVATION_API_SECRET = "api-secret-prod";
+  process.env.NEXT_PUBLIC_SITE_URL = "https://hashtagcafe.in";
+
+  // Spoofed Origin + X-Forwarded-Host + Host must NOT bypass NEXT_PUBLIC_SITE_URL
+  const spoofedRes = await processReservationRequest(
+    makeJsonRequest(buildValidPayload(), {
+      origin: "https://evil-attacker.example",
+      host: "evil-attacker.example",
+      "x-forwarded-host": "evil-attacker.example",
+    }),
+    { now: () => FIXED_NOW, supabaseClient: client }
+  );
+  assert.equal(spoofedRes.status, 401);
+
+  // Cross-origin Sec-Fetch-Site must be rejected even if Origin matches
+  const crossSiteRes = await processReservationRequest(
+    makeJsonRequest(buildValidPayload(), {
+      origin: "https://hashtagcafe.in",
+      "sec-fetch-site": "cross-site",
+    }),
+    { now: () => FIXED_NOW, supabaseClient: client }
+  );
+  assert.equal(crossSiteRes.status, 401);
+
+  // Concurrent identical requests with same idempotencyKey produce exactly 1 row
+  const sharedPayload = buildValidPayload({
+    idempotencyKey: "concurrent-dup-key-0001",
+  });
+  const responses = await Promise.all([
+    processReservationRequest(
+      makeJsonRequest(sharedPayload, {
+        origin: "https://hashtagcafe.in",
+        "sec-fetch-site": "same-origin",
+      }),
+      { now: () => FIXED_NOW, supabaseClient: client }
+    ),
+    processReservationRequest(
+      makeJsonRequest(sharedPayload, {
+        origin: "https://hashtagcafe.in",
+        "sec-fetch-site": "same-origin",
+      }),
+      { now: () => FIXED_NOW, supabaseClient: client }
+    ),
+    processReservationRequest(
+      makeJsonRequest(sharedPayload, {
+        origin: "https://hashtagcafe.in",
+        "sec-fetch-site": "same-origin",
+      }),
+      { now: () => FIXED_NOW, supabaseClient: client }
+    ),
+  ]);
+
+  const statuses = responses.map((r) => r.status).sort();
+  const bodies = await Promise.all(responses.map((r) => r.json()));
+  assert.deepEqual(statuses, [200, 200, 201]);
+  assert.equal(new Set(bodies.map((b) => b.reservationId)).size, 1);
+  assert.equal(rows.length, 1);
 });

@@ -61,18 +61,13 @@ function isAllowedSameOriginBrowserRequest(request: Request): boolean {
   if (configuredSiteUrl) {
     try {
       const expected = new URL(configuredSiteUrl);
-      if (originUrl.origin === expected.origin) {
-        return true;
-      }
+      return originUrl.origin === expected.origin;
     } catch {
-      // Fall back to request host comparison below
+      return false;
     }
   }
 
-  const hostHeader =
-    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
-    request.headers.get("host")?.trim();
-
+  const hostHeader = request.headers.get("host")?.trim();
   return Boolean(hostHeader && originUrl.host === hostHeader);
 }
 
@@ -84,22 +79,30 @@ export async function processReservationRequest(
 
   // Enforce RESERVATION_API_SECRET for external callers while permitting
   // verified same-origin browser submissions from the website form.
+  // In production, always fail closed for cross-origin/unauthenticated callers.
   const configuredApiSecret = process.env.RESERVATION_API_SECRET?.trim();
   const providedApiSecret = request.headers.get("x-reservation-secret")?.trim();
-  if (configuredApiSecret) {
-    if (providedApiSecret) {
-      if (!safeSecretMatches(providedApiSecret, configuredApiSecret)) {
-        return NextResponse.json(
-          { success: false, message: "Unauthorized request." },
-          { status: 401 }
-        );
-      }
-    } else if (!isAllowedSameOriginBrowserRequest(request)) {
+  const enforceAccessControl =
+    Boolean(configuredApiSecret) || process.env.NODE_ENV === "production";
+
+  if (providedApiSecret) {
+    if (
+      !configuredApiSecret ||
+      !safeSecretMatches(providedApiSecret, configuredApiSecret)
+    ) {
       return NextResponse.json(
         { success: false, message: "Unauthorized request." },
         { status: 401 }
       );
     }
+  } else if (
+    enforceAccessControl &&
+    !isAllowedSameOriginBrowserRequest(request)
+  ) {
+    return NextResponse.json(
+      { success: false, message: "Unauthorized request." },
+      { status: 401 }
+    );
   }
 
   // Rate limiting

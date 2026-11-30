@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone, MapPin, ArrowUp } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
-import { CAFE_LOCATIONS } from "@/data/locations";
+import { LOCATIONS } from "@/data/locations";
 
 export function SiteFooter() {
   return (
@@ -23,9 +23,9 @@ export function SiteFooter() {
           </p>
         </div>
 
-        {/* Destinations & Page Links */}
-        <div className="mt-8 grid gap-6 border-y border-[#f5efe4]/15 py-7 text-left sm:grid-cols-2 lg:grid-cols-3">
-          {CAFE_LOCATIONS.map((loc) => (
+        {/* Destinations, Conference Hall & Page Links */}
+        <div className="mt-8 grid gap-6 border-y border-[#f5efe4]/15 py-7 text-left sm:grid-cols-2 lg:grid-cols-4">
+          {LOCATIONS.map((loc) => (
             <div key={loc.id} className="space-y-2 text-sm">
               <p className="eyebrow text-[#e7ac43]">{loc.cityLabel}</p>
               <h3 className="font-editorial text-lg text-[#f5efe4]">
@@ -81,12 +81,12 @@ export function SiteFooter() {
             </div>
           ))}
 
-          <div className="space-y-2 text-sm sm:col-span-2 lg:col-span-1">
+          <div className="space-y-2 text-sm">
             <p className="eyebrow text-[#e7ac43]">Explore</p>
             <h3 className="font-editorial text-lg text-[#f5efe4]">
               Pages &amp; Spaces
             </h3>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-[#f5efe4]/85">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-[#f5efe4]/85 lg:grid-cols-1 xl:grid-cols-2">
               <li>
                 <Link href="/" className="hover:text-[#e7ac43]">
                   Home

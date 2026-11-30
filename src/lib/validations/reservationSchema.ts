@@ -113,10 +113,29 @@ export function resolveLocationId(raw: string): SupportedLocationId | null {
   return null;
 }
 
+function getKolkataTimeSeconds(now: Date): number {
+  const formatted = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(now);
+  const [hh, mm, ss] = formatted.split(":").map(Number);
+  return hh * 3600 + mm * 60 + ss;
+}
+
+function sqlTimeToSeconds(sqlTime: string): number {
+  const [hh, mm, ss] = sqlTime.split(":").map(Number);
+  return hh * 3600 + mm * 60 + ss;
+}
+
 export function createReservationRequestSchema(now: Date = new Date()) {
   const today = getKolkataTodayDate(now);
+  const currentTimeSeconds = getKolkataTimeSeconds(now);
 
-  return z.object({
+  return z
+    .object({
     locationId: z
       .string({ error: "Please select a valid cafe location." })
       .transform((val, ctx) => {
@@ -220,7 +239,19 @@ export function createReservationRequestSchema(now: Date = new Date()) {
       .refine((val) => IDEMPOTENCY_PATTERN.test(val), {
         message: "Invalid submission idempotency key.",
       }),
-  });
+    })
+    .superRefine((data, ctx) => {
+      if (
+        data.date === today &&
+        sqlTimeToSeconds(data.time) <= currentTimeSeconds
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["time"],
+          message: "Please select an upcoming preferred time for today.",
+        });
+      }
+    });
 }
 
 export type ValidatedReservationRequest = z.infer<

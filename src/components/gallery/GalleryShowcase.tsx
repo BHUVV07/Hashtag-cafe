@@ -98,7 +98,7 @@ export function GalleryShowcase({
           any photograph to view it full-screen.
         </p>
 
-        {/* Gallery Filters: All, Food, Mysore Cafe, Tumkur Cafe */}
+        {/* Gallery Filters: All, Food, Mysore Cafe, Tumkur Cafe, Conference Hall */}
         <div
           role="tablist"
           aria-label="Gallery category filters"
