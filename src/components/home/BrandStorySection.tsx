@@ -25,12 +25,12 @@ const EXPERIENCES = [
   },
   {
     icon: Users,
-    eyebrow: "One Brand · Three Spaces",
-    title: "Dinings & Gatherings",
+    eyebrow: "Private Space · Tumakuru",
+    title: "Conferences & Gatherings",
     description:
-      "From neighbourhood hangouts in Tumakuru and heritage evenings in Mysuru to our dedicated Conference & Meeting Hall.",
-    ctaLabel: "Explore three spaces",
-    href: "/branches",
+      "Host team meetings, workshops, and private gatherings exclusively at our dedicated Conference & Meeting Hall in Tumakuru.",
+    ctaLabel: "Enquire for booking",
+    href: "/conference",
   },
 ];
 
