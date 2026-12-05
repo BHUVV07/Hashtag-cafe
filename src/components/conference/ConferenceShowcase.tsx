@@ -1,5 +1,4 @@
-"use client";
-
+import Image from "next/image";
 import {
   Building2,
   CalendarCheck,
@@ -23,14 +22,14 @@ const SUITABLE_EVENTS = [
 export function ConferenceShowcase() {
   return (
     <div className="bg-[#f5efe4] text-[#26382d]">
-      {/* Space Introduction & Configurable Hall Photography */}
-      <section className="px-[5%] sm:px-[7%] py-14 sm:py-16">
+      {/* Space Introduction & Hall Photography */}
+      <section className="px-[5%] sm:px-[7%] py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px]">
           <div className="text-center">
-            <small className="eyebrow text-[#8c805e]">
+            <small className="eyebrow text-[#6f6445]">
               One Brand · Three Spaces
             </small>
-            <h1 className="font-editorial mt-2 text-[clamp(34px,5vw,56px)] leading-[1.1] text-[#182a23]">
+            <h1 className="font-editorial mt-2 text-[clamp(30px,5vw,56px)] leading-[1.1] text-[#182a23]">
               {CONFERENCE_LOCATION.businessName}
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#26382d]/85">
@@ -42,18 +41,22 @@ export function ConferenceShowcase() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
             {/* Hall Photography Card */}
-            <div className="flex flex-col overflow-hidden rounded-[5px] border border-[#b5aa92]/60 bg-[#fffaf1]">
+            <div className="flex min-w-0 flex-col overflow-hidden rounded-[5px] border border-[#b5aa92]/60 bg-[#fffaf1]">
               {CONFERENCE_LOCATION.photoPath &&
               !CONFERENCE_LOCATION.isPlaceholderPhoto ? (
-                <div className="relative h-[290px] sm:h-[340px] w-full overflow-hidden bg-[#26382d]">
-                  <img
+                <div className="relative h-[240px] sm:h-[340px] w-full overflow-hidden bg-[#26382d]">
+                  <Image
                     src={CONFERENCE_LOCATION.photoPath}
                     alt={CONFERENCE_LOCATION.photoAlt}
-                    className="h-full w-full object-cover"
+                    fill
+                    preload
+                    fetchPriority="high"
+                    sizes="(max-width: 1023px) 92vw, 52vw"
+                    className="object-cover"
                   />
                 </div>
               ) : (
-                <div className="flex min-h-[290px] flex-col items-center justify-center bg-[#26382d] px-8 py-12 text-center text-[#f5efe4]">
+                <div className="flex min-h-[240px] sm:min-h-[290px] flex-col items-center justify-center bg-[#26382d] px-8 py-12 text-center text-[#f5efe4]">
                   <div className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#e7ac43]/50 bg-[#182a23] text-[#e7ac43]">
                     <Building2 className="h-7 w-7" aria-hidden="true" />
                   </div>
@@ -70,7 +73,7 @@ export function ConferenceShowcase() {
                   </p>
                 </div>
               )}
-              <div className="p-6 text-left">
+              <div className="p-5 sm:p-6 text-left">
                 <h2 className="font-editorial text-2xl text-[#182a23]">
                   Location &amp; Hours
                 </h2>
@@ -87,7 +90,7 @@ export function ConferenceShowcase() {
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       <a
                         href={`tel:${CONFERENCE_LOCATION.phone}`}
-                        className="inline-flex items-center gap-2 font-medium text-[#26382d] underline decoration-[#b5aa92] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
+                        className="inline-flex min-h-[36px] items-center gap-2 font-medium text-[#26382d] underline decoration-[#b5aa92] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
                       >
                         <Phone className="h-4 w-4 shrink-0 text-[#8c805e]" />
                         {CONFERENCE_LOCATION.phoneDisplay}
@@ -97,7 +100,7 @@ export function ConferenceShowcase() {
                           href={`https://wa.me/${CONFERENCE_LOCATION.whatsappNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#b5aa92] px-2.5 py-1 text-xs font-medium text-[#26382d] hover:border-[#26382d] hover:bg-[#ece3d3]"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[3px] border border-[#b5aa92] px-3 py-1.5 text-xs font-medium text-[#26382d] hover:border-[#26382d] hover:bg-[#ece3d3]"
                         >
                           <WhatsAppIcon className="h-3.5 w-3.5" />
                           WhatsApp
@@ -112,7 +115,7 @@ export function ConferenceShowcase() {
                         href={CONFERENCE_LOCATION.googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-[#26382d] underline decoration-[#8c805e] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
+                        className="inline-flex min-h-[36px] items-center gap-1 font-semibold text-[#26382d] underline decoration-[#8c805e] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
                       >
                         View on Google Maps
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -124,10 +127,10 @@ export function ConferenceShowcase() {
             </div>
 
             {/* Facilities, Capacity & Suitable Event Types */}
-            <div className="flex flex-col justify-between gap-6 rounded-[5px] border border-[#b5aa92]/60 bg-[#fffaf1] p-6 sm:p-8 text-left">
+            <div className="flex min-w-0 flex-col justify-between gap-6 rounded-[5px] border border-[#b5aa92]/60 bg-[#fffaf1] p-5 sm:p-8 text-left">
               <div className="space-y-6">
                 <div>
-                  <small className="eyebrow text-[#8c805e]">
+                  <small className="eyebrow text-[#6f6445]">
                     Suitable Event Types
                   </small>
                   <h2 className="font-editorial mt-1.5 text-2xl text-[#182a23]">
@@ -136,7 +139,7 @@ export function ConferenceShowcase() {
                   <ul className="mt-3 space-y-2 text-sm text-[#26382d]/90">
                     {SUITABLE_EVENTS.map((ev) => (
                       <li key={ev} className="flex items-center gap-2.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#e7ac43]" />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e7ac43]" />
                         <span>{ev}</span>
                       </li>
                     ))}
@@ -144,7 +147,7 @@ export function ConferenceShowcase() {
                 </div>
 
                 <div className="border-t border-[#b5aa92]/40 pt-5">
-                  <small className="eyebrow text-[#8c805e]">
+                  <small className="eyebrow text-[#6f6445]">
                     Facilities &amp; Capacity
                   </small>
                   <div className="mt-2.5 flex items-start gap-2.5 rounded-[4px] border border-[#b5aa92]/50 bg-[#f5efe4]/75 p-4 text-xs sm:text-sm leading-relaxed text-[#26382d]/85">
@@ -161,7 +164,7 @@ export function ConferenceShowcase() {
                 </div>
               </div>
 
-              <a href="#hall-enquiry" className="btn-gold w-full justify-center">
+              <a href="#hall-enquiry" className="btn-gold w-full justify-center text-center">
                 Proceed to Hall Enquiry Form
               </a>
             </div>
@@ -172,11 +175,11 @@ export function ConferenceShowcase() {
       {/* Conference / Meeting Hall Enquiry Form Section */}
       <section
         id="hall-enquiry"
-        className="bg-[#26382d] px-[5%] sm:px-[7%] py-[75px] text-center text-[#f5efe4]"
+        className="bg-[#26382d] px-[5%] sm:px-[7%] py-14 sm:py-[75px] text-center text-[#f5efe4]"
       >
         <div className="mx-auto max-w-[1000px]">
           <small className="eyebrow text-[#e7ac43]">Hall Booking Enquiry</small>
-          <h2 className="font-editorial my-3 text-[clamp(30px,4.5vw,48px)] leading-[1.12] text-[#f5efe4]">
+          <h2 className="font-editorial my-3 text-[clamp(28px,4.5vw,48px)] leading-[1.12] text-[#f5efe4]">
             Enquire for the Conference / Meeting Hall
           </h2>
           <p className="mx-auto mb-8 max-w-xl text-sm sm:text-base text-[#f5efe4]/80">

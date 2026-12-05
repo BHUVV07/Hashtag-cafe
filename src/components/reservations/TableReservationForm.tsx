@@ -159,7 +159,7 @@ export function TableReservationForm({
       <div
         role="status"
         aria-live="polite"
-        className="mx-auto max-w-2xl rounded-[5px] border border-[#e7ac43]/50 bg-[#182a23] p-6 sm:p-8 text-left text-[#f5efe4]"
+        className="mx-auto max-w-2xl rounded-[5px] border border-[#e7ac43]/50 bg-[#182a23] p-5 sm:p-8 text-left text-[#f5efe4]"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2
@@ -222,13 +222,13 @@ export function TableReservationForm({
           </p>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
           {selectedLocation.phone && (
             <a
               href={`tel:${selectedLocation.phone}`}
               className="btn-gold text-sm"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4 shrink-0" />
               Call {selectedLocation.phoneDisplay}
             </a>
           )}
@@ -239,16 +239,16 @@ export function TableReservationForm({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[3px] border border-[#e7ac43] px-4 py-3 text-sm font-semibold text-[#e7ac43] hover:bg-[#26382d]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[3px] border border-[#e7ac43] px-4 py-3 text-sm font-semibold text-[#e7ac43] hover:bg-[#26382d]"
             >
-              <WhatsAppIcon className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4 shrink-0" />
               Message on WhatsApp
             </a>
           )}
           <button
             type="button"
             onClick={handleReset}
-            className="ml-auto text-xs text-[#f5efe4]/75 underline underline-offset-4 hover:text-white"
+            className="min-h-[40px] sm:ml-auto text-center sm:text-right text-xs text-[#f5efe4]/75 underline underline-offset-4 hover:text-white"
           >
             Submit another enquiry
           </button>
@@ -259,7 +259,7 @@ export function TableReservationForm({
 
   if (step === "review") {
     return (
-      <div className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/20 bg-[#182a23] p-6 sm:p-8 text-left text-[#f5efe4]">
+      <div className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/20 bg-[#182a23] p-5 sm:p-8 text-left text-[#f5efe4]">
         <small className="eyebrow text-[#e7ac43]">Step 2 of 2 · Review</small>
         <h3 className="font-editorial mt-1.5 text-2xl text-white">
           Review your table enquiry details
@@ -324,7 +324,7 @@ export function TableReservationForm({
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
           <button
             type="button"
             disabled={isSubmitting}
@@ -332,7 +332,7 @@ export function TableReservationForm({
               setSubmitError(null);
               setStep("edit");
             }}
-            className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#f5efe4]/35 px-4 py-3 text-sm text-[#f5efe4] hover:border-[#e7ac43] hover:text-[#e7ac43] disabled:opacity-60"
+            className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-[3px] border border-[#f5efe4]/35 px-4 py-3 text-sm text-[#f5efe4] hover:border-[#e7ac43] hover:text-[#e7ac43] disabled:opacity-60"
           >
             <ArrowLeft className="h-4 w-4" />
             Edit details
@@ -341,7 +341,7 @@ export function TableReservationForm({
             type="button"
             disabled={isSubmitting}
             onClick={handleConfirmSubmit}
-            className="btn-gold disabled:opacity-60"
+            className="btn-gold w-full sm:w-auto disabled:opacity-60"
           >
             {submitError && !isSubmitting && (
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -361,7 +361,7 @@ export function TableReservationForm({
     <form
       onSubmit={handleProceedToReview}
       noValidate
-      className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23] p-6 sm:p-8 text-left text-[#f5efe4]"
+      className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23] p-5 sm:p-8 text-left text-[#f5efe4]"
     >
       {submitError && (
         <div
@@ -375,7 +375,7 @@ export function TableReservationForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         {/* 1. Location */}
-        <label className="grid gap-1.5 text-sm sm:col-span-2">
+        <label className="grid min-w-0 gap-1.5 text-sm sm:col-span-2">
           <span className="font-medium text-[#f5efe4]">
             1. Select cafe location <span className="text-[#e7ac43]">*</span>
           </span>
@@ -384,7 +384,7 @@ export function TableReservationForm({
             onChange={(e) =>
               setLocationId(e.target.value as "tumakuru" | "mysuru")
             }
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           >
             <option value="tumakuru">
               HAS#TAG CAFE — Tumakuru (Ashok Nagar)
@@ -396,7 +396,7 @@ export function TableReservationForm({
         </label>
 
         {/* 2. Date */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="flex items-center gap-1.5 font-medium text-[#f5efe4]">
             <Calendar className="h-3.5 w-3.5 text-[#e7ac43]" />
             2. Date <span className="text-[#e7ac43]">*</span>
@@ -410,7 +410,7 @@ export function TableReservationForm({
               if (errors.date) setErrors((p) => ({ ...p, date: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full appearance-none rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           />
           {errors.date && (
             <span className="text-xs text-[#f6ca77]">{errors.date}</span>
@@ -418,7 +418,7 @@ export function TableReservationForm({
         </label>
 
         {/* 3. Preferred Time */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="flex items-center gap-1.5 font-medium text-[#f5efe4]">
             <Clock className="h-3.5 w-3.5 text-[#e7ac43]" />
             3. Preferred time <span className="text-[#e7ac43]">*</span>
@@ -426,7 +426,7 @@ export function TableReservationForm({
           <select
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           >
             {TIME_SLOTS.map((slot) => (
               <option key={slot} value={slot}>
@@ -440,7 +440,7 @@ export function TableReservationForm({
         </label>
 
         {/* 4. Guests */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="flex items-center gap-1.5 font-medium text-[#f5efe4]">
             <Users className="h-3.5 w-3.5 text-[#e7ac43]" />
             4. Number of guests <span className="text-[#e7ac43]">*</span>
@@ -448,7 +448,7 @@ export function TableReservationForm({
           <select
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           >
             {[1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20].map((num) => (
               <option key={num} value={String(num)}>
@@ -462,7 +462,7 @@ export function TableReservationForm({
         </label>
 
         {/* 5. Customer Name */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium text-[#f5efe4]">
             5. Your name <span className="text-[#e7ac43]">*</span>
           </span>
@@ -476,7 +476,7 @@ export function TableReservationForm({
                 setErrors((p) => ({ ...p, customerName: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
           {errors.customerName && (
             <span className="text-xs text-[#f6ca77]">{errors.customerName}</span>
@@ -484,7 +484,7 @@ export function TableReservationForm({
         </label>
 
         {/* 6. Mobile Number */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium text-[#f5efe4]">
             6. Mobile number <span className="text-[#e7ac43]">*</span>
           </span>
@@ -497,7 +497,7 @@ export function TableReservationForm({
               if (errors.phone) setErrors((p) => ({ ...p, phone: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
           {errors.phone && (
             <span className="text-xs text-[#f6ca77]">{errors.phone}</span>
@@ -505,7 +505,7 @@ export function TableReservationForm({
         </label>
 
         {/* 7. Email (Optional) */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium text-[#f5efe4]">
             7. Email <span className="text-xs text-[#f5efe4]/60">(optional)</span>
           </span>
@@ -517,7 +517,7 @@ export function TableReservationForm({
               setEmail(e.target.value);
               if (errors.email) setErrors((p) => ({ ...p, email: "" }));
             }}
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
           {errors.email && (
             <span className="text-xs text-[#f6ca77]">{errors.email}</span>
@@ -525,7 +525,7 @@ export function TableReservationForm({
         </label>
 
         {/* 8. Special Requests */}
-        <label className="grid gap-1.5 text-sm sm:col-span-2">
+        <label className="grid min-w-0 gap-1.5 text-sm sm:col-span-2">
           <span className="font-medium text-[#f5efe4]">
             8. Special requests{" "}
             <span className="text-xs text-[#f5efe4]/60">
@@ -537,7 +537,7 @@ export function TableReservationForm({
             placeholder="Let us know if you're celebrating something special or have seating notes..."
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
         </label>
       </div>

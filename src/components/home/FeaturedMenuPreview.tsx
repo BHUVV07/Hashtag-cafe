@@ -1,6 +1,5 @@
-"use client";
-
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import {
   HOMEPAGE_FEATURED_CATEGORY_IDS,
@@ -17,12 +16,12 @@ export function FeaturedMenuPreview() {
   );
 
   return (
-    <section className="border-t border-[#b5aa92]/35 bg-[#f5efe4] px-[5%] sm:px-[7%] py-[75px] text-center">
+    <section className="border-t border-[#b5aa92]/35 bg-[#f5efe4] px-[5%] sm:px-[7%] py-14 sm:py-[75px] text-center">
       <MotionSection className="mx-auto max-w-[1280px]">
         <small className="eyebrow text-[#26382d]/80">
           Something for every mood
         </small>
-        <h2 className="font-editorial my-3 text-[clamp(34px,5vw,56px)] leading-[1.12] text-[#26382d]">
+        <h2 className="font-editorial my-3 text-[clamp(30px,5vw,56px)] leading-[1.12] text-[#26382d]">
           Featured food &amp; beverages
         </h2>
         <p className="mx-auto max-w-2xl text-sm sm:text-base text-[#26382d]/80">
@@ -38,20 +37,22 @@ export function FeaturedMenuPreview() {
               className="group flex flex-col overflow-hidden rounded-[5px] border border-[#b5aa92]/50 bg-[#fffaf1] transition-transform duration-200 hover:-translate-y-1"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#26382d]">
-                <img
+                <Image
                   src={category.image}
                   alt={category.name}
+                  fill
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                  sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, 23vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-editorial text-2xl text-[#26382d]">
                       {category.name}
                     </h3>
-                    <span className="text-xs font-semibold text-[#8c805e]">
+                    <span className="shrink-0 text-xs font-semibold text-[#6f6445]">
                       {formatINR(category.priceFrom)} – {formatINR(category.priceTo)}
                     </span>
                   </div>

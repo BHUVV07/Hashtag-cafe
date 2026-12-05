@@ -44,11 +44,11 @@ export const LOCATIONS: SpaceLocation[] = [
     hours: "10 AM–10 PM; Tuesday 12 PM–10 PM",
     instagramHandle: "hashtag_cafe95",
     instagramUrl: "https://www.instagram.com/hashtag_cafe95/",
-    instagramQrPath: "/images/locations/qr-tumakuru.png",
+    instagramQrPath: "/images/locations/qr-tumakuru.webp",
     googlePlaceId: "ChIJxTea4HItsDsR0P54cRE5E8A",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=HAS%23TAG%20CAFE%20Tumakuru&query_place_id=ChIJxTea4HItsDsR0P54cRE5E8A",
-    photoPath: "/images/locations/tumakuru-cafe.jpg",
+    photoPath: "/images/locations/tumakuru-cafe.webp",
     photoAlt: "HAS#TAG CAFE Tumakuru illuminated storefront exterior at night",
     ctaLabel: "Enquire for a table",
     ctaTarget: "reserve-table",
@@ -69,11 +69,11 @@ export const LOCATIONS: SpaceLocation[] = [
       "11 AM–10:30 PM; Saturday 11:30 AM–11:30 PM; Sunday 11 AM–11 PM",
     instagramHandle: "heritage.hashtagcafe",
     instagramUrl: "https://www.instagram.com/heritage.hashtagcafe/",
-    instagramQrPath: "/images/locations/qr-mysuru.png",
+    instagramQrPath: "/images/locations/qr-mysuru.webp",
     googlePlaceId: "ChIJBQzWAwBxrzsRYzaoNF4MJbY",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Heritage%20HAS%23TAG%20CAFE%20Mysuru&query_place_id=ChIJBQzWAwBxrzsRYzaoNF4MJbY",
-    photoPath: "/images/locations/mysuru-hero.jpg",
+    photoPath: "/images/locations/mysuru-hero.webp",
     photoAlt: "HERITAGE HAS#TAG CAFE Mysuru illuminated heritage facade at night",
     ctaLabel: "Enquire for a table",
     ctaTarget: "reserve-table",
@@ -97,7 +97,7 @@ export const LOCATIONS: SpaceLocation[] = [
     googlePlaceId: "ChIJxTea4HItsDsR0P54cRE5E8A",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=HAS%23TAG%20CAFE%20Tumakuru&query_place_id=ChIJxTea4HItsDsR0P54cRE5E8A",
-    photoPath: "/images/conference/conference-hall.jpg",
+    photoPath: "/images/conference/conference-hall.webp",
     photoAlt:
       "HAS#TAG Conference and Meeting Hall interior with wooden tables and teal seating",
     isPlaceholderPhoto: false,

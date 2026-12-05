@@ -29,14 +29,14 @@ export function ReservationsRouteClient() {
   );
 
   return (
-    <section className="bg-[#26382d] px-[5%] sm:px-[7%] py-14 sm:py-[75px] text-center text-[#f5efe4]">
+    <section className="bg-[#26382d] px-[5%] sm:px-[7%] py-12 sm:py-[75px] text-center text-[#f5efe4]">
       <Suspense fallback={null}>
         <BranchParamReader onBranch={setSelectedBranch} />
       </Suspense>
 
       <div className="mx-auto max-w-[1000px]">
         <small className="eyebrow text-[#e7ac43]">Make a moment</small>
-        <h1 className="font-editorial my-3 text-[clamp(34px,5vw,56px)] leading-[1.12] text-[#f5efe4]">
+        <h1 className="font-editorial my-3 text-[clamp(30px,5vw,56px)] leading-[1.12] text-[#f5efe4]">
           Reserve a table
         </h1>
         <p className="mx-auto mb-8 max-w-2xl text-sm sm:text-base text-[#f5efe4]/80">
@@ -49,7 +49,7 @@ export function ReservationsRouteClient() {
           selectedBranchId={selectedBranch}
         />
 
-        <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-between gap-3 rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23] px-6 py-4 text-left sm:flex-row">
+        <div className="mx-auto mt-8 flex max-w-2xl flex-col items-stretch sm:items-center justify-between gap-3 rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23] px-5 py-4 sm:px-6 text-left sm:flex-row">
           <div className="flex items-center gap-3 text-xs sm:text-sm text-[#f5efe4]/85">
             <Building2 className="h-5 w-5 shrink-0 text-[#e7ac43]" />
             <span>
@@ -58,7 +58,7 @@ export function ReservationsRouteClient() {
           </div>
           <Link
             href="/conference"
-            className="shrink-0 rounded-[3px] border border-[#e7ac43] px-4 py-2 text-xs font-semibold text-[#e7ac43] hover:bg-[#26382d]"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[3px] border border-[#e7ac43] px-4 py-2 text-xs font-semibold text-[#e7ac43] hover:bg-[#26382d]"
           >
             Conference Hall Enquiry →
           </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   MapPin,
@@ -53,19 +54,21 @@ function SpaceCard({
   };
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[5px] border border-[#b5aa92]/55 bg-[#fffaf1] text-left shadow-xs">
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-[5px] border border-[#b5aa92]/55 bg-[#fffaf1] text-left shadow-xs">
       {/* Consistent 230px Image Header */}
       {space.photoPath && !space.isPlaceholderPhoto ? (
-        <div className="relative h-[230px] w-full shrink-0 overflow-hidden bg-[#26382d]">
-          <img
+        <div className="relative h-[220px] sm:h-[230px] w-full shrink-0 overflow-hidden bg-[#26382d]">
+          <Image
             src={space.photoPath}
             alt={space.photoAlt}
+            fill
             loading="lazy"
-            className="h-full w-full object-cover"
+            sizes="(max-width: 767px) 92vw, (max-width: 1023px) 44vw, 30vw"
+            className="object-cover"
           />
         </div>
       ) : (
-        <div className="relative flex h-[230px] w-full shrink-0 flex-col items-center justify-center bg-[#26382d] px-6 text-center text-[#f5efe4]">
+        <div className="relative flex h-[220px] sm:h-[230px] w-full shrink-0 flex-col items-center justify-center bg-[#26382d] px-6 text-center text-[#f5efe4]">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#e7ac43]/50 bg-[#182a23] text-[#e7ac43]">
             <Building2 className="h-6 w-6" aria-hidden="true" />
           </div>
@@ -80,11 +83,11 @@ function SpaceCard({
       )}
 
       {/* Equal-Height Card Body */}
-      <div className="flex flex-1 flex-col justify-between p-6">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div className="space-y-3.5">
           <div>
-            <small className="eyebrow text-[#8c805e]">{space.cityLabel}</small>
-            <h3 className="font-editorial mt-1.5 text-[24px] leading-snug font-semibold text-[#182a23]">
+            <small className="eyebrow text-[#6f6445]">{space.cityLabel}</small>
+            <h3 className="font-editorial mt-1.5 text-[22px] sm:text-[24px] leading-snug font-semibold text-[#182a23] break-words">
               {space.businessName}
             </h3>
           </div>
@@ -133,7 +136,7 @@ function SpaceCard({
               {space.phone ? (
                 <a
                   href={`tel:${space.phone}`}
-                  className="font-medium text-[#26382d] underline decoration-[#b5aa92] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
+                  className="inline-flex min-h-[36px] items-center font-medium text-[#26382d] underline decoration-[#b5aa92] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
                 >
                   {space.phoneDisplay}
                 </a>
@@ -149,7 +152,7 @@ function SpaceCard({
                 href={`https://wa.me/${space.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-[3px] border border-[#b5aa92] px-2.5 py-1 text-xs font-medium text-[#26382d] hover:border-[#26382d] hover:bg-[#ece3d3]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[3px] border border-[#b5aa92] px-3 py-1.5 text-xs font-medium text-[#26382d] hover:border-[#26382d] hover:bg-[#ece3d3]"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
                 WhatsApp
@@ -165,7 +168,7 @@ function SpaceCard({
                 href={space.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#26382d] underline decoration-[#8c805e] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
+                className="inline-flex min-h-[36px] items-center gap-1 font-semibold text-[#26382d] underline decoration-[#8c805e] underline-offset-4 hover:text-[#182a23] hover:decoration-[#e7ac43]"
               >
                 View on Google Maps
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,31 +180,34 @@ function SpaceCard({
             )}
           </div>
 
-          {/* Instagram & QR (Only where an actual Instagram account exists) */}
+          {/* Instagram & QR */}
           {space.instagramHandle && space.instagramUrl && (
             <div className="space-y-2 border-t border-[#b5aa92]/35 pt-3">
               <a
                 href={space.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#26382d] hover:text-[#8c805e]"
+                className="inline-flex min-h-[36px] items-center gap-2 text-sm font-medium text-[#26382d] hover:text-[#6f6445]"
               >
-                <InstagramIcon className="h-4 w-4 text-[#8c805e]" />
+                <InstagramIcon className="h-4 w-4 shrink-0 text-[#8c805e]" />
                 <span>@{space.instagramHandle}</span>
                 <ExternalLink className="h-3 w-3 opacity-70" />
               </a>
 
               {space.instagramQrPath && (
                 <details className="group text-xs text-[#26382d]/85">
-                  <summary className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#26382d] hover:text-[#8c805e]">
+                  <summary className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 font-medium text-[#26382d] hover:text-[#6f6445]">
                     <QrCode className="h-3.5 w-3.5 text-[#8c805e]" />
                     Instagram QR code
                   </summary>
                   <div className="mt-2.5 rounded-[4px] border border-[#b5aa92]/50 bg-white p-2.5">
-                    <img
+                    <Image
                       src={space.instagramQrPath}
                       alt={`Instagram QR code for @${space.instagramHandle}`}
+                      width={600}
+                      height={451}
                       loading="lazy"
+                      sizes="230px"
                       className="mx-auto h-auto w-full max-w-[230px] rounded-[2px]"
                     />
                   </div>
@@ -216,14 +222,14 @@ function SpaceCard({
           {space.ctaTarget === "reserve-hall" && !onSelectHallEnquiry ? (
             <Link
               href="/conference#hall-enquiry"
-              className="btn-gold w-full justify-center"
+              className="btn-gold w-full justify-center text-center"
             >
               {space.ctaLabel}
             </Link>
           ) : space.ctaTarget === "reserve-table" && !onSelectTableBranch ? (
             <Link
               href={`/reservations?branch=${space.id === "mysuru" ? "mysuru" : "tumakuru"}`}
-              className="btn-gold w-full justify-center"
+              className="btn-gold w-full justify-center text-center"
             >
               {space.ctaLabel}
             </Link>
@@ -231,7 +237,7 @@ function SpaceCard({
             <button
               type="button"
               onClick={handleCta}
-              className="btn-gold w-full justify-center"
+              className="btn-gold w-full justify-center text-center"
             >
               {space.ctaLabel}
             </button>
@@ -251,13 +257,13 @@ export function ThreeSpacesSection({
   return (
     <section
       id="locations"
-      className="bg-[#f5efe4] px-[5%] sm:px-[7%] py-[75px] text-center"
+      className="bg-[#f5efe4] px-[5%] sm:px-[7%] py-14 sm:py-[75px] text-center"
     >
       <div className="mx-auto max-w-[1320px]">
         <small className="eyebrow text-[#26382d]/80">
           One Brand · Three Spaces · Two Destinations
         </small>
-        <HeadingTag className="font-editorial my-3 text-[clamp(34px,5vw,56px)] leading-[1.12] text-[#26382d]">
+        <HeadingTag className="font-editorial my-3 text-[clamp(30px,5vw,56px)] leading-[1.12] text-[#26382d]">
           Your neighbourhood escape
         </HeadingTag>
         <p className="mx-auto max-w-2xl text-sm sm:text-base text-[#26382d]/80">

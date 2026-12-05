@@ -200,7 +200,7 @@ export function HallEnquiryForm() {
 
   if (step === "review") {
     return (
-      <div className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/20 bg-[#182a23] p-6 sm:p-8 text-left text-[#f5efe4]">
+      <div className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/20 bg-[#182a23] p-5 sm:p-8 text-left text-[#f5efe4]">
         <small className="eyebrow text-[#e7ac43]">Step 2 of 2 · Review</small>
         <h3 className="font-editorial mt-1.5 text-2xl text-white">
           Review your conference / meeting hall enquiry
@@ -249,11 +249,11 @@ export function HallEnquiryForm() {
           )}
         </dl>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
           <button
             type="button"
             onClick={() => setStep("edit")}
-            className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#f5efe4]/35 px-4 py-3 text-sm text-[#f5efe4] hover:border-[#e7ac43] hover:text-[#e7ac43]"
+            className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-[3px] border border-[#f5efe4]/35 px-4 py-3 text-sm text-[#f5efe4] hover:border-[#e7ac43] hover:text-[#e7ac43]"
           >
             <ArrowLeft className="h-4 w-4" />
             Edit details
@@ -262,7 +262,7 @@ export function HallEnquiryForm() {
             type="button"
             disabled={isSubmitting}
             onClick={handleConfirmSubmit}
-            className="btn-gold disabled:opacity-60"
+            className="btn-gold w-full sm:w-auto disabled:opacity-60"
           >
             {isSubmitting ? "Preparing enquiry..." : "Submit hall enquiry"}
           </button>
@@ -275,7 +275,7 @@ export function HallEnquiryForm() {
     <form
       onSubmit={handleProceedToReview}
       noValidate
-      className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23] p-6 sm:p-8 text-left text-[#f5efe4]"
+      className="mx-auto max-w-2xl rounded-[5px] border border-[#f5efe4]/15 bg-[#182a23] p-5 sm:p-8 text-left text-[#f5efe4]"
     >
       <div className="mb-5 flex items-center gap-3 rounded-[4px] border border-[#e7ac43]/30 bg-[#26382d]/60 px-4 py-3 text-xs text-[#f5efe4]/90">
         <Building2 className="h-4 w-4 shrink-0 text-[#e7ac43]" />
@@ -288,7 +288,7 @@ export function HallEnquiryForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {/* Customer Name */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium text-[#f5efe4]">
             Customer name <span className="text-[#e7ac43]">*</span>
           </span>
@@ -302,7 +302,7 @@ export function HallEnquiryForm() {
                 setErrors((p) => ({ ...p, customerName: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
           {errors.customerName && (
             <span className="text-xs text-[#f6ca77]">{errors.customerName}</span>
@@ -310,7 +310,7 @@ export function HallEnquiryForm() {
         </label>
 
         {/* Phone Number */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium text-[#f5efe4]">
             Phone number <span className="text-[#e7ac43]">*</span>
           </span>
@@ -323,7 +323,7 @@ export function HallEnquiryForm() {
               if (errors.phone) setErrors((p) => ({ ...p, phone: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
           {errors.phone && (
             <span className="text-xs text-[#f6ca77]">{errors.phone}</span>
@@ -331,7 +331,7 @@ export function HallEnquiryForm() {
         </label>
 
         {/* Email */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium text-[#f5efe4]">
             Email <span className="text-[#e7ac43]">*</span>
           </span>
@@ -344,7 +344,7 @@ export function HallEnquiryForm() {
               if (errors.email) setErrors((p) => ({ ...p, email: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
           {errors.email && (
             <span className="text-xs text-[#f6ca77]">{errors.email}</span>
@@ -352,14 +352,14 @@ export function HallEnquiryForm() {
         </label>
 
         {/* Event Type */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="font-medium text-[#f5efe4]">
             Event type <span className="text-[#e7ac43]">*</span>
           </span>
           <select
             value={eventType}
             onChange={(e) => setEventType(e.target.value)}
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           >
             {EVENT_TYPES.map((type) => (
               <option key={type} value={type}>
@@ -370,7 +370,7 @@ export function HallEnquiryForm() {
         </label>
 
         {/* Event Date */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="flex items-center gap-1.5 font-medium text-[#f5efe4]">
             <Calendar className="h-3.5 w-3.5 text-[#e7ac43]" />
             Event date <span className="text-[#e7ac43]">*</span>
@@ -384,7 +384,7 @@ export function HallEnquiryForm() {
               if (errors.eventDate) setErrors((p) => ({ ...p, eventDate: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full appearance-none rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           />
           {errors.eventDate && (
             <span className="text-xs text-[#f6ca77]">{errors.eventDate}</span>
@@ -392,7 +392,7 @@ export function HallEnquiryForm() {
         </label>
 
         {/* Expected Attendees */}
-        <label className="grid gap-1.5 text-sm">
+        <label className="grid min-w-0 gap-1.5 text-sm">
           <span className="flex items-center gap-1.5 font-medium text-[#f5efe4]">
             <Users className="h-3.5 w-3.5 text-[#e7ac43]" />
             Expected attendees <span className="text-[#e7ac43]">*</span>
@@ -407,7 +407,7 @@ export function HallEnquiryForm() {
               if (errors.attendees) setErrors((p) => ({ ...p, attendees: "" }));
             }}
             required
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           />
           {errors.attendees && (
             <span className="text-xs text-[#f6ca77]">{errors.attendees}</span>
@@ -415,7 +415,7 @@ export function HallEnquiryForm() {
         </label>
 
         {/* Duration */}
-        <label className="grid gap-1.5 text-sm sm:col-span-2">
+        <label className="grid min-w-0 gap-1.5 text-sm sm:col-span-2">
           <span className="flex items-center gap-1.5 font-medium text-[#f5efe4]">
             <Clock className="h-3.5 w-3.5 text-[#e7ac43]" />
             Duration <span className="text-[#e7ac43]">*</span>
@@ -423,7 +423,7 @@ export function HallEnquiryForm() {
           <select
             value={duration}
             onChange={(e) => setDuration(e.target.value)}
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d]"
           >
             {DURATIONS.map((item) => (
               <option key={item} value={item}>
@@ -434,7 +434,7 @@ export function HallEnquiryForm() {
         </label>
 
         {/* Additional Requirements */}
-        <label className="grid gap-1.5 text-sm sm:col-span-2">
+        <label className="grid min-w-0 gap-1.5 text-sm sm:col-span-2">
           <span className="font-medium text-[#f5efe4]">
             Additional requirements{" "}
             <span className="text-xs text-[#f5efe4]/60">
@@ -446,7 +446,7 @@ export function HallEnquiryForm() {
             placeholder="Share your preferred setup, catering notes, or timing details..."
             value={additionalRequirements}
             onChange={(e) => setAdditionalRequirements(e.target.value)}
-            className="rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
+            className="w-full min-w-0 max-w-full rounded-[3px] border border-[#b5aa92] bg-[#fffaf1] p-3 text-[#26382d] placeholder:text-[#26382d]/45"
           />
         </label>
       </div>

@@ -17,7 +17,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "coffee",
     name: "Coffee",
-    image: "/images/menu/coffee.jpg",
+    image: "/images/menu/coffee.webp",
     priceFrom: 45,
     priceTo: 79,
     featuredItems: [
@@ -28,7 +28,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "country-bean-flavours",
     name: "Country Bean Flavours",
-    image: "/images/menu/country-bean-flavours.jpg",
+    image: "/images/menu/country-bean-flavours.webp",
     priceFrom: 129,
     priceTo: 139,
     featuredItems: [
@@ -39,7 +39,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "cold-coffee",
     name: "Cold Coffee",
-    image: "/images/menu/cold-coffee.jpg",
+    image: "/images/menu/cold-coffee.webp",
     priceFrom: 159,
     priceTo: 199,
     featuredItems: [
@@ -50,7 +50,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "ice-tea",
     name: "Ice Tea",
-    image: "/images/menu/ice-tea.jpg",
+    image: "/images/menu/ice-tea.webp",
     priceFrom: 139,
     priceTo: 149,
     featuredItems: [
@@ -61,7 +61,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "tea",
     name: "Tea",
-    image: "/images/menu/tea.png",
+    image: "/images/menu/tea.webp",
     priceFrom: 59,
     priceTo: 189,
     featuredItems: [
@@ -72,7 +72,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "chinese",
     name: "Chinese",
-    image: "/images/menu/chinese.jpg",
+    image: "/images/menu/chinese.webp",
     priceFrom: 229,
     priceTo: 249,
     featuredItems: [
@@ -83,7 +83,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "momos",
     name: "Momos",
-    image: "/images/menu/momos.jpg",
+    image: "/images/menu/momos.webp",
     priceFrom: 149,
     priceTo: 199,
     featuredItems: [
@@ -94,7 +94,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "rice",
     name: "Rice",
-    image: "/images/menu/rice.jpg",
+    image: "/images/menu/rice.webp",
     priceFrom: 189,
     priceTo: 229,
     featuredItems: [
@@ -105,7 +105,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "noodles",
     name: "Noodles",
-    image: "/images/menu/noodles.jpg",
+    image: "/images/menu/noodles.webp",
     priceFrom: 229,
     priceTo: 259,
     featuredItems: [
@@ -116,7 +116,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "ice-creams",
     name: "Ice Creams",
-    image: "/images/menu/ice-creams.jpg",
+    image: "/images/menu/ice-creams.webp",
     priceFrom: 109,
     priceTo: 119,
     note: "2-Scoops",
@@ -128,7 +128,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "waffles",
     name: "Waffles",
-    image: "/images/menu/waffle.jpg",
+    image: "/images/menu/waffle.webp",
     priceFrom: 189,
     priceTo: 209,
     featuredItems: [
@@ -139,7 +139,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "beverages",
     name: "Beverages",
-    image: "/images/menu/beverages.jpg",
+    image: "/images/menu/beverages.webp",
     priceFrom: 10,
     priceTo: 50,
     featuredItems: [
@@ -150,7 +150,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "appetizers",
     name: "Appetizers",
-    image: "/images/menu/appetizers.jpg",
+    image: "/images/menu/appetizers.webp",
     priceFrom: 129,
     priceTo: 209,
     featuredItems: [
@@ -161,7 +161,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "sandwiches",
     name: "Sandwiches",
-    image: "/images/menu/sandwiches.jpg",
+    image: "/images/menu/sandwiches.webp",
     priceFrom: 139,
     priceTo: 199,
     featuredItems: [
@@ -172,7 +172,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "lasagna",
     name: "Lasagna",
-    image: "/images/menu/lasagna.jpg",
+    image: "/images/menu/lasagna.webp",
     priceFrom: 289,
     priceTo: 309,
     featuredItems: [
@@ -183,7 +183,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "desserts",
     name: "Desserts",
-    image: "/images/menu/desserts.jpg",
+    image: "/images/menu/desserts.webp",
     priceFrom: 60,
     priceTo: 229,
     featuredItems: [
@@ -194,7 +194,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "mojitos",
     name: "Mojitos",
-    image: "/images/menu/mojitos.jpg",
+    image: "/images/menu/mojitos.webp",
     priceFrom: 109,
     priceTo: 189,
     featuredItems: [
@@ -205,7 +205,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "shakes",
     name: "Shakes",
-    image: "/images/menu/shakes.jpg",
+    image: "/images/menu/shakes.webp",
     priceFrom: 129,
     priceTo: 209,
     featuredItems: [
@@ -216,7 +216,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "maggi",
     name: "Maggi",
-    image: "/images/menu/maggi.jpg",
+    image: "/images/menu/maggi.webp",
     priceFrom: 109,
     priceTo: 169,
     featuredItems: [
@@ -227,7 +227,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "pasta",
     name: "Pasta",
-    image: "/images/menu/pasta.png",
+    image: "/images/menu/pasta.webp",
     priceFrom: 209,
     priceTo: 249,
     featuredItems: [
@@ -238,7 +238,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "burgers",
     name: "Burgers",
-    image: "/images/menu/burgers.png",
+    image: "/images/menu/burgers.webp",
     priceFrom: 159,
     priceTo: 189,
     featuredItems: [
@@ -249,7 +249,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "pizza",
     name: "Pizza",
-    image: "/images/menu/pizza.png",
+    image: "/images/menu/pizza.webp",
     priceFrom: 179,
     priceTo: 229,
     note: '7" Pizza',
@@ -261,7 +261,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "wraps",
     name: "Wraps",
-    image: "/images/menu/wraps.jpg",
+    image: "/images/menu/wraps.webp",
     priceFrom: 139,
     priceTo: 189,
     featuredItems: [
@@ -272,7 +272,7 @@ export const MENU_CATEGORIES_DATA: MenuCategoryCardData[] = [
   {
     id: "soups",
     name: "Soups",
-    image: "/images/menu/soups.jpg",
+    image: "/images/menu/soups.webp",
     priceFrom: 125,
     priceTo: 139,
     featuredItems: [

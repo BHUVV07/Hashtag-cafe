@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Coffee, Cake, Users } from "lucide-react";
 import { MotionSection } from "@/components/ui/MotionSection";
@@ -37,12 +35,12 @@ const EXPERIENCES = [
 export function BrandStorySection() {
   return (
     <>
-      <section className="bg-[#f5efe4] px-[7%] pt-[75px] pb-12 text-center">
+      <section className="bg-[#f5efe4] px-[5%] sm:px-[7%] pt-14 sm:pt-[75px] pb-10 sm:pb-12 text-center">
         <MotionSection className="mx-auto max-w-3xl">
           <small className="eyebrow text-[#26382d]/80">
             Food · Soul · Stories
           </small>
-          <h2 className="font-editorial my-3 text-[clamp(34px,5vw,56px)] leading-[1.12] text-[#26382d]">
+          <h2 className="font-editorial my-3 text-[clamp(30px,5vw,56px)] leading-[1.12] text-[#26382d]">
             Life tastes better together.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base sm:text-[17px] leading-[1.75] text-[#26382d]/90">
@@ -55,12 +53,12 @@ export function BrandStorySection() {
 
       <section
         aria-label="Our Philosophy and Signature Experiences"
-        className="bg-[#f5efe4] px-[7%] pb-[65px] pt-2 text-center"
+        className="bg-[#f5efe4] px-[5%] sm:px-[7%] pb-14 sm:pb-[65px] pt-2 text-center"
       >
         <MotionSection className="mx-auto max-w-[1200px]">
-          <div className="mx-auto max-w-3xl rounded-[5px] border border-[#b5aa92]/60 bg-[#fffaf1] px-6 py-8 sm:px-10">
-            <small className="eyebrow text-[#8c805e]">Our Philosophy</small>
-            <h3 className="font-editorial mt-2 text-2xl sm:text-3xl text-[#26382d]">
+          <div className="mx-auto max-w-3xl rounded-[5px] border border-[#b5aa92]/60 bg-[#fffaf1] px-5 py-7 sm:px-10 sm:py-8">
+            <small className="eyebrow text-[#6f6445]">Our Philosophy</small>
+            <h3 className="font-editorial mt-2 text-xl sm:text-3xl text-[#26382d]">
               &ldquo;We don&rsquo;t just make your food, we make your day.&rdquo;
             </h3>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#26382d]/85">
@@ -80,13 +78,13 @@ export function BrandStorySection() {
                 return (
                   <article
                     key={item.title}
-                    className="flex flex-col justify-between rounded-[5px] border border-[#b5aa92]/45 bg-[#fffaf1] p-6 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="flex flex-col justify-between rounded-[5px] border border-[#b5aa92]/45 bg-[#fffaf1] p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <div>
                       <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#26382d] text-[#e7ac43]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <p className="mt-4 text-[11px] tracking-[2.5px] uppercase text-[#8c805e]">
+                      <p className="mt-4 text-[11px] tracking-[2.5px] uppercase text-[#6f6445]">
                         {item.eyebrow}
                       </p>
                       <h4 className="font-editorial mt-1.5 text-2xl text-[#26382d]">
@@ -96,10 +94,10 @@ export function BrandStorySection() {
                         {item.description}
                       </p>
                     </div>
-                    <div className="mt-5 border-t border-[#b5aa92]/30 pt-3">
+                    <div className="mt-5 border-t border-[#b5aa92]/30 pt-2">
                       <Link
                         href={item.href}
-                        className="text-xs font-bold tracking-wide uppercase text-[#26382d] hover:text-[#8c805e]"
+                        className="inline-flex min-h-[40px] items-center text-xs font-bold tracking-wide uppercase text-[#26382d] hover:text-[#6f6445]"
                       >
                         {item.ctaLabel} →
                       </Link>
