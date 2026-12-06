@@ -59,9 +59,8 @@ export function SiteHeader() {
           <Image
             src="/images/brand/logo.webp"
             alt="HAS#TAG CAFE"
-            width={800}
-            height={73}
-            loading="eager"
+            width={370}
+            height={34}
             sizes="(max-width: 374px) 170px, (max-width: 639px) 205px, (max-width: 1023px) 250px, 370px"
             className="h-auto w-[170px] min-[375px]:w-[205px] sm:w-[250px] md:w-[220px] lg:w-[330px] xl:w-[370px]"
           />

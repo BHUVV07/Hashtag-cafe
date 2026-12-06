@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { MotionSection } from "@/components/ui/MotionSection";
+import { getBlurDataURL } from "@/data/imageBlurMap";
 
 const CONFERENCE_WHATSAPP_NUMBER = "918861664006";
 const CONFERENCE_WHATSAPP_MESSAGE =
@@ -87,6 +88,8 @@ export function ConferenceSpaceSection() {
                   alt="HAS#TAG Conference and Meeting Space featuring long wooden meeting tables, teal upholstered seating, and mini cafeteria counter"
                   fill
                   loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL("/images/conference/conference-hall.webp")}
                   sizes="(max-width: 1023px) 90vw, 45vw"
                   className="object-cover"
                 />
@@ -101,6 +104,8 @@ export function ConferenceSpaceSection() {
                     alt="Private workspace and office desk equipped with a 65-inch Google TV, printer, and comfortable seating"
                     fill
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={getBlurDataURL("/images/conference/conference-08.webp")}
                     sizes="(max-width: 1023px) 44vw, 22vw"
                     className="object-cover"
                   />
@@ -113,6 +118,8 @@ export function ConferenceSpaceSection() {
                     alt="Live business seminar and presentation in progress at HAS#TAG Conference Space with delegates seated around wooden tables"
                     fill
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={getBlurDataURL("/images/conference/conference-04.webp")}
                     sizes="(max-width: 1023px) 44vw, 22vw"
                     className="object-cover object-[50%_62%]"
                   />

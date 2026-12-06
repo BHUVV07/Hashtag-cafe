@@ -17,6 +17,7 @@ import {
   WhatsAppIcon,
 } from "@/components/ui/BrandIcons";
 import { LOCATIONS, type SpaceLocation } from "@/data/locations";
+import { getBlurDataURL } from "@/data/imageBlurMap";
 
 interface ThreeSpacesSectionProps {
   onSelectTableBranch?: (branchId: "tumakuru" | "mysuru") => void;
@@ -26,10 +27,14 @@ interface ThreeSpacesSectionProps {
 
 function SpaceCard({
   space,
+  index,
+  prioritizeVisible,
   onSelectTableBranch,
   onSelectHallEnquiry,
 }: {
   space: SpaceLocation;
+  index: number;
+  prioritizeVisible: boolean;
   onSelectTableBranch?: (branchId: "tumakuru" | "mysuru") => void;
   onSelectHallEnquiry?: () => void;
 }) {
@@ -63,6 +68,10 @@ function SpaceCard({
             alt={space.photoAlt}
             fill
             loading="lazy"
+            fetchPriority={prioritizeVisible && index === 0 ? "high" : undefined}
+            quality={75}
+            placeholder="blur"
+            blurDataURL={getBlurDataURL(space.photoPath)}
             sizes="(max-width: 767px) 92vw, (max-width: 1023px) 44vw, 30vw"
             className="object-cover"
           />
@@ -207,6 +216,8 @@ function SpaceCard({
                       width={600}
                       height={451}
                       loading="lazy"
+                      placeholder="blur"
+                      blurDataURL={getBlurDataURL(space.instagramQrPath)}
                       sizes="230px"
                       className="mx-auto h-auto w-full max-w-[230px] rounded-[2px]"
                     />
@@ -274,10 +285,12 @@ export function ThreeSpacesSection({
 
         {/* Responsive Grid: 1 col mobile, 2 cols tablet, 3 equal-width cols desktop */}
         <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {LOCATIONS.map((space) => (
+          {LOCATIONS.map((space, index) => (
             <SpaceCard
               key={space.id}
               space={space}
+              index={index}
+              prioritizeVisible={headingAs === "h1"}
               onSelectTableBranch={onSelectTableBranch}
               onSelectHallEnquiry={onSelectHallEnquiry}
             />

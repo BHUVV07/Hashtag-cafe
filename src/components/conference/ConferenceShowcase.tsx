@@ -10,6 +10,7 @@ import {
 import { GoogleMapsIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { CONFERENCE_LOCATION } from "@/data/locations";
 import { HallEnquiryForm } from "@/components/conference/HallEnquiryForm";
+import { getBlurDataURL } from "@/data/imageBlurMap";
 
 const SUITABLE_EVENTS = [
   "Corporate Meetings & Team Reviews",
@@ -51,7 +52,10 @@ export function ConferenceShowcase() {
                     fill
                     preload
                     fetchPriority="high"
+                    placeholder="blur"
+                    blurDataURL={getBlurDataURL(CONFERENCE_LOCATION.photoPath)}
                     sizes="(max-width: 1023px) 92vw, 52vw"
+                    quality={75}
                     className="object-cover"
                   />
                 </div>

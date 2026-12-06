@@ -164,19 +164,19 @@ export const GALLERY_IMAGES: GalleryImage[] = [
 
 /**
  * Interleaves Mysore Cafe, Conference Hall, Tumkur Cafe, and Food photographs
- * into two balanced horizontal marquee tracks (14 curated highlights each)
- * for the homepage gallery preview while keeping DOM size lean.
+ * into two balanced horizontal marquee tracks (10 curated highlights each)
+ * for the homepage gallery preview while preventing excessive image downloads.
  */
 export function getHomepageMarqueeTracks(): {
   topTrack: GalleryImage[];
   bottomTrack: GalleryImage[];
 } {
   const cafePool = [
-    ...MYSORE_CAFE_GALLERY_IMAGES.slice(0, 5),
-    ...CONFERENCE_HALL_GALLERY_IMAGES.slice(0, 4),
-    ...TUMKUR_CAFE_GALLERY_IMAGES.slice(0, 5),
+    ...MYSORE_CAFE_GALLERY_IMAGES.slice(0, 4),
+    ...CONFERENCE_HALL_GALLERY_IMAGES.slice(0, 3),
+    ...TUMKUR_CAFE_GALLERY_IMAGES.slice(0, 3),
   ];
-  const foodPool = FOOD_GALLERY_IMAGES.slice(0, 14);
+  const foodPool = FOOD_GALLERY_IMAGES.slice(0, 10);
 
   const mixed: GalleryImage[] = [];
   const maxLen = Math.max(cafePool.length, foodPool.length);

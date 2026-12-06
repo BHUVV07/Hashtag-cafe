@@ -16,6 +16,10 @@ import {
   type GalleryCategory,
   type GalleryImage,
 } from "@/data/gallery";
+import { getBlurDataURL } from "@/data/imageBlurMap";
+
+const INITIAL_BATCH_COUNT = 10;
+const LOAD_MORE_STEP = 12;
 
 export function GalleryShowcase({
   headingAs = "h2",
@@ -24,13 +28,42 @@ export function GalleryShowcase({
 }) {
   const HeadingTag = headingAs;
   const [activeFilter, setActiveFilter] = useState<GalleryCategory>("All");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_BATCH_COUNT);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   const filteredImages = useMemo(() => {
     if (activeFilter === "All") return GALLERY_IMAGES;
     return GALLERY_IMAGES.filter((img) => img.category === activeFilter);
   }, [activeFilter]);
+
+  const visibleImages = useMemo(
+    () => filteredImages.slice(0, visibleCount),
+    [filteredImages, visibleCount]
+  );
+
+  const hasMore = visibleCount < filteredImages.length;
+
+  useEffect(() => {
+    if (!hasMore) return;
+    const sentinel = sentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((prev) =>
+            Math.min(prev + LOAD_MORE_STEP, filteredImages.length)
+          );
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, filteredImages.length, activeFilter]);
 
   const activeItem: GalleryImage | null =
     lightboxIndex !== null ? filteredImages[lightboxIndex] ?? null : null;
@@ -113,6 +146,7 @@ export function GalleryShowcase({
                 aria-selected={active}
                 onClick={() => {
                   setActiveFilter(filter);
+                  setVisibleCount(INITIAL_BATCH_COUNT);
                   setLightboxIndex(null);
                 }}
                 className={`min-h-[42px] rounded-[3px] border px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] transition-colors ${
@@ -127,7 +161,7 @@ export function GalleryShowcase({
           })}
         </div>
 
-        {/* Filtered Content */}
+        {/* Filtered Content with Progressive Scroll Batching */}
         <div key={activeFilter} className="animate-fade-slide-in mt-9">
           {filteredImages.length === 0 ? (
             <div className="mx-auto max-w-xl rounded-[6px] border border-[#f5efe4]/20 bg-[#182a23] px-6 py-12 text-center">
@@ -146,7 +180,10 @@ export function GalleryShowcase({
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setActiveFilter("All")}
+                  onClick={() => {
+                    setActiveFilter("All");
+                    setVisibleCount(INITIAL_BATCH_COUNT);
+                  }}
                   className="btn-gold text-xs sm:text-sm"
                 >
                   View all photos
@@ -160,39 +197,64 @@ export function GalleryShowcase({
               </div>
             </div>
           ) : (
-            /* Responsive CSS Masonry preserving natural aspect ratios with zero CLS */
-            <div className="columns-2 gap-3 sm:gap-4 sm:columns-3 lg:columns-4 text-left">
-              {filteredImages.map((item, idx) => (
-                <article
-                  key={item.id}
-                  className="mb-3 sm:mb-4 break-inside-avoid"
+            <>
+              {/* Responsive CSS Masonry preserving natural aspect ratios with zero CLS */}
+              <div className="columns-2 gap-3 sm:gap-4 sm:columns-3 lg:columns-4 text-left">
+                {visibleImages.map((item, idx) => (
+                  <article
+                    key={item.id}
+                    className="mb-3 sm:mb-4 break-inside-avoid"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      aria-label={`Open ${item.category} photograph in full screen`}
+                      className="group relative block w-full overflow-hidden rounded-[6px] bg-[#182a23] text-left focus-visible:outline-2 focus-visible:outline-[#e7ac43]"
+                    >
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        width={item.width}
+                        height={item.height}
+                        loading="lazy"
+                        decoding="async"
+                        quality={75}
+                        placeholder="blur"
+                        blurDataURL={getBlurDataURL(item.src)}
+                        sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 23vw"
+                        className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <span
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102019]/75 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+                      <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#182a23]/85 text-[#f5efe4] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </button>
+                  </article>
+                ))}
+              </div>
+
+              {hasMore && (
+                <div
+                  ref={sentinelRef}
+                  className="mt-8 flex flex-col items-center gap-3"
                 >
                   <button
                     type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    aria-label={`Open ${item.category} photograph in full screen`}
-                    className="group relative block w-full overflow-hidden rounded-[6px] bg-[#182a23] text-left focus-visible:outline-2 focus-visible:outline-[#e7ac43]"
+                    onClick={() =>
+                      setVisibleCount((prev) =>
+                        Math.min(prev + LOAD_MORE_STEP, filteredImages.length)
+                      )
+                    }
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-[3px] border border-[#e7ac43] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#e7ac43] transition-colors hover:bg-[#182a23]"
                   >
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      width={item.width}
-                      height={item.height}
-                      loading={idx < 4 ? "eager" : "lazy"}
-                      sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 23vw"
-                      className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                    <span
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102019]/75 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                    <span className="pointer-events-none absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#182a23]/85 text-[#f5efe4] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      <ZoomIn className="h-4 w-4" aria-hidden="true" />
-                    </span>
+                    Show more moments ({filteredImages.length - visibleImages.length} remaining)
                   </button>
-                </article>
-              ))}
-            </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -244,8 +306,10 @@ export function GalleryShowcase({
               alt={activeItem.alt}
               width={activeItem.width}
               height={activeItem.height}
+              placeholder="blur"
+              blurDataURL={getBlurDataURL(activeItem.src)}
               sizes="92vw"
-              quality={85}
+              quality={75}
               className="max-h-[78vh] h-auto w-auto max-w-full rounded-[4px] object-contain shadow-2xl"
             />
 
@@ -288,3 +352,4 @@ export function GalleryShowcase({
     </section>
   );
 }
+

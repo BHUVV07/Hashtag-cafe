@@ -13,8 +13,8 @@ export function SiteFooter() {
             <Image
               src="/images/brand/logo.webp"
               alt="HAS#TAG CAFE"
-              width={800}
-              height={73}
+              width={380}
+              height={35}
               loading="lazy"
               sizes="(max-width: 639px) 250px, (max-width: 1023px) 330px, 380px"
               className="h-auto w-[230px] min-[375px]:w-[260px] sm:w-[330px] lg:w-[380px]"

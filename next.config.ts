@@ -3,9 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [390, 640, 768, 1024, 1280, 1440, 1920],
-    imageSizes: [64, 128, 256, 384],
-    qualities: [75, 85],
+    deviceSizes: [430, 640, 750, 828, 1080, 1200, 1440],
+    imageSizes: [128, 256, 384],
+    qualities: [75],
     minimumCacheTTL: 2678400, // 31 days
   },
   async headers() {
@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
       },

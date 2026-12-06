@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getBlurDataURL } from "@/data/imageBlurMap";
 
 export function HeroSection() {
   return (
@@ -10,8 +11,10 @@ export function HeroSection() {
         fill
         preload
         fetchPriority="high"
+        placeholder="blur"
+        blurDataURL={getBlurDataURL("/images/brand/hero-bg.webp")}
         sizes="100vw"
-        quality={85}
+        quality={75}
         className="object-cover object-[center_45%]"
       />
       <div

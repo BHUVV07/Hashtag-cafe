@@ -7,6 +7,7 @@ import {
 } from "@/data/menuCategories";
 import { formatINR } from "@/lib/utils";
 import { MotionSection } from "@/components/ui/MotionSection";
+import { getBlurDataURL } from "@/data/imageBlurMap";
 
 export function FeaturedMenuPreview() {
   const featured = MENU_CATEGORIES_DATA.filter((cat) =>
@@ -42,6 +43,8 @@ export function FeaturedMenuPreview() {
                   alt={category.name}
                   fill
                   loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL(category.image)}
                   sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, 23vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                 />

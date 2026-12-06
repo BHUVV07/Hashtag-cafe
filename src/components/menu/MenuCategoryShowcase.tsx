@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { MENU_CATEGORIES_DATA } from "@/data/menuCategories";
 import { formatINR } from "@/lib/utils";
+import { getBlurDataURL } from "@/data/imageBlurMap";
 
 const HERO_COLLAGE = [
   {
@@ -70,9 +71,12 @@ export function MenuCategoryShowcase() {
                   src={item.src}
                   alt={item.alt}
                   fill
-                  preload={idx === 0}
-                  loading="eager"
-                  sizes="(max-width: 1023px) 44vw, 22vw"
+                  loading={idx === 0 ? "eager" : undefined}
+                  fetchPriority={idx === 0 ? "high" : undefined}
+                  quality={75}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataURL(item.src)}
+                  sizes="(max-width: 1023px) 44vw, 240px"
                   className="object-cover"
                 />
               </div>
@@ -85,7 +89,7 @@ export function MenuCategoryShowcase() {
       <section className="px-[5%] sm:px-[7%] py-12 sm:py-16">
         <div className="mx-auto max-w-[1320px]">
           <div className="grid grid-cols-1 gap-6 sm:gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {MENU_CATEGORIES_DATA.map((category, idx) => (
+            {MENU_CATEGORIES_DATA.map((category) => (
               <article
                 key={category.id}
                 className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[5px] border border-[#b5aa92]/55 bg-[#fffaf1] text-left shadow-xs transition-transform duration-200 hover:-translate-y-1"
@@ -96,8 +100,11 @@ export function MenuCategoryShowcase() {
                     src={category.image}
                     alt={`${category.name} — HAS#TAG CAFE menu item`}
                     fill
-                    loading={idx < 3 ? "eager" : "lazy"}
-                    sizes="(max-width: 639px) 92vw, (max-width: 1023px) 44vw, 30vw"
+                    loading="lazy"
+                    quality={75}
+                    placeholder="blur"
+                    blurDataURL={getBlurDataURL(category.image)}
+                    sizes="(max-width: 639px) 92vw, (max-width: 1023px) 45vw, 410px"
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                   {category.note && (
