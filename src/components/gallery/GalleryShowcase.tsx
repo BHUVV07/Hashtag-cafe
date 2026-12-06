@@ -149,11 +149,10 @@ export function GalleryShowcase({
                   setVisibleCount(INITIAL_BATCH_COUNT);
                   setLightboxIndex(null);
                 }}
-                className={`min-h-[42px] rounded-[3px] border px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] transition-colors ${
-                  active
-                    ? "border-[#e7ac43] bg-[#e7ac43] font-bold text-[#182a23]"
-                    : "border-[#f5efe4]/30 bg-transparent font-medium text-[#f5efe4] hover:border-[#e7ac43] hover:text-[#e7ac43]"
-                }`}
+                className={`min-h-[42px] rounded-[3px] border px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] transition-colors ${active
+                  ? "border-[#e7ac43] bg-[#e7ac43] font-bold text-[#182a23]"
+                  : "border-[#f5efe4]/30 bg-transparent font-medium text-[#f5efe4] hover:border-[#e7ac43] hover:text-[#e7ac43]"
+                  }`}
               >
                 {filter}
               </button>
@@ -216,7 +215,7 @@ export function GalleryShowcase({
                         alt={item.alt}
                         width={item.width}
                         height={item.height}
-                        loading="lazy"
+                        loading={idx < 4 ? "eager" : "lazy"}
                         decoding="async"
                         quality={75}
                         placeholder="blur"

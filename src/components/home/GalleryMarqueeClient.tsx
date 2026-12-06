@@ -47,10 +47,10 @@ function MarqueeTile({
           style={
             item.blurDataURL
               ? {
-                  backgroundImage: `url("${item.blurDataURL}")`,
-                  filter: "blur(8px)",
-                  transform: "scale(1.08)",
-                }
+                backgroundImage: `url("${item.blurDataURL}")`,
+                filter: "blur(8px)",
+                transform: "scale(1.08)",
+              }
               : undefined
           }
         />
@@ -79,9 +79,8 @@ function SlidingTrack({
   return (
     <div className="marquee-row w-full" aria-label={label}>
       <div
-        className={`marquee-track ${
-          direction === "rtl" ? "marquee-track-rtl" : "marquee-track-ltr"
-        }`}
+        className={`marquee-track ${direction === "rtl" ? "marquee-track-rtl" : "marquee-track-ltr"
+          }`}
       >
         <div className="flex shrink-0 items-center gap-4 pr-4">
           {items.map((item) => (
